@@ -7,207 +7,6 @@
   <link rel="stylesheet" href="style.css" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-
-  <style>
-    /* ── ABOUT: profile photo ── */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 3.5rem;
-      align-items: start;
-    }
-    .about-photo-col {
-      display: flex;
-      justify-content: center;
-    }
-    .about-photo-wrap {
-      width: 280px;
-      height: 320px;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-card);
-      flex-shrink: 0;
-    }
-    .about-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-    }
-
-    /* ── SKILLS: icon grid ── */
-    .skills-icon-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-      justify-content: flex-start;
-    }
-    .skill-icon-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.6rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.25rem 1rem;
-      min-width: 90px;
-      transition: all var(--transition);
-    }
-    .skill-icon-card:hover {
-      border-color: var(--border-hover);
-      background: var(--bg-card-hover);
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-glow);
-    }
-    .skill-icon-card img {
-      width: 40px;
-      height: 40px;
-      object-fit: contain;
-    }
-    .skill-icon-card span {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-    .skills-section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 3rem;
-    }
-    .skills-section-header .section-title { margin-bottom: 0; }
-
-    /* ── PROJECTS: with preview thumbnails + view all button ── */
-    .projects-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-bottom: 3rem;
-    }
-    .projects-header .section-title { margin-bottom: 0; }
-    .project-card__thumb {
-      width: 100%;
-      height: 160px;
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      background: var(--bg-2);
-      border: 1px solid var(--border);
-      margin-bottom: 0.5rem;
-    }
-    .project-card__thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
-    .project-card:hover .project-card__thumb img {
-      transform: scale(1.04);
-    }
-    .project-card__thumb--placeholder {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 2rem;
-    }
-
-    /* ── PHOTOGRAPHY: 4-col grid ── */
-    .photo-grid-new {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-    .photo-grid-new .gallery-img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      border-radius: var(--radius-md);
-      transition: transform 0.4s ease;
-    }
-    .photo-grid-new .gallery-img:hover {
-      transform: scale(1.03);
-    }
-    .photography-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-bottom: 3rem;
-    }
-    .photography-header .section-title { margin-bottom: 0; }
-    .photography-header .section-sub { margin-bottom: 0; margin-top: 0.25rem; }
-
-    /* ── CONTACT: simplified, no form, 3 horizontal cards ── */
-    .contact-info-row {
-      display: flex;
-      gap: 1.25rem;
-      flex-wrap: wrap;
-      margin-bottom: 2.5rem;
-    }
-    .contact-info-card {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.4rem;
-      transition: all var(--transition);
-      flex: 1;
-      min-width: 200px;
-    }
-    .contact-info-card:hover {
-      border-color: var(--accent-cyan);
-      background: var(--bg-card-hover);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-glow);
-    }
-    .contact-info-card__icon {
-      width: 38px; height: 38px;
-      border-radius: var(--radius-sm);
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--accent-cyan);
-      flex-shrink: 0;
-      font-size: 0.9rem;
-    }
-    .contact-info-card__text span {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-weight: 600;
-      margin-bottom: 0.15rem;
-    }
-    .contact-info-card__text p {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      margin: 0;
-    }
-
-    /* CONTACT section title tweak */
-    .contact .section-title {
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-    }
-
-    /* ── Responsive overrides ── */
-    @media (max-width: 900px) {
-      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      .about-photo-col { order: -1; }
-      .about-photo-wrap { width: 220px; height: 260px; }
-      .photo-grid-new { grid-template-columns: repeat(2, 1fr); }
-      .skills-icon-grid { justify-content: center; }
-      .photography-header, .projects-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
-    }
-    @media (max-width: 560px) {
-      .photo-grid-new { grid-template-columns: 1fr 1fr; }
-      .contact-info-row { flex-direction: column; }
-    }
-  </style>
 </head>
 <body>
 
@@ -219,9 +18,10 @@
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#photography">Photography</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <a href="assets/resume.pdf" target="_blank" class="nav-cta">
+      <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-cta">
         Resume <i class="fa fa-arrow-up-right-from-square fa-xs"></i>
       </a>
       <button class="hamburger" id="hamburger" aria-label="Menu">
@@ -234,14 +34,13 @@
       <a href="#projects">Projects</a>
       <a href="#photography">Photography</a>
       <a href="#contact">Contact</a>
-      <a href="assets/resume.pdf" target="_blank" class="mobile-cta">Resume ↗</a>
+      <a href="assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="mobile-cta">Resume ↗</a>
     </div>
   </nav>
 
   <!-- ═══ HERO ═══ -->
   <section class="hero" id="home">
     <div class="hero-inner">
-      <!-- Text -->
       <div class="hero-text">
         <p class="hero-eyebrow"><span class="eyebrow-dot"></span> Open to opportunities</p>
         <h1 class="hero-name">
@@ -259,12 +58,12 @@
           <a href="#contact" class="btn btn--outline">Let's Talk</a>
         </div>
         <div class="hero-socials">
-          <a href="https://github.com/geetbidwai" aria-label="GitHub" class="social-icon"><i class="fab fa-github"></i></a>
-          <a href="https://linkedin.com/in/geetbidwai" aria-label="LinkedIn" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
-          <a href="https://instagram.com/naalaykk__" aria-label="Instagram" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="https://github.com/geetbidwai" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-icon"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/in/geetbidwai" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://instagram.com/naalaykk__" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-icon"><i class="fab fa-instagram"></i></a>
         </div>
       </div>
-      <!-- Photo -->
+
       <div class="hero-photo-wrap">
         <img src="images/profile.jpeg" alt="Geet Bidwai"
           onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#F7F8FA;color:#9CA3AF;font-size:4rem;\'><i class=\'fas fa-user\'></i></div>'" />
@@ -282,135 +81,137 @@
           <p>I'm an <strong>MSc Statistics graduate</strong> passionate about transforming raw data into meaningful business insights. My interests span Data Analytics, Business Intelligence, Statistical Modeling, and Data Visualization.</p>
           <p>I enjoy working with <strong>SQL, Python, R, Excel, and Power BI</strong> to solve real-world problems through data-driven decisions — finding patterns others miss and communicating them clearly.</p>
           <p>When I'm not wrangling datasets, I'm out capturing the world through a lens.</p>
-          <a href="assets/resume.pdf" class="btn btn--outline" target="_blank" style="margin-top:1.5rem;">
+          <a href="assets/resume.pdf" class="btn btn--outline" target="_blank" rel="noopener noreferrer" style="margin-top:1.5rem;">
             <i class="fas fa-download fa-xs"></i> Download Resume
           </a>
         </div>
 
-              <div class="creative-item">
-                <span class="creative-index">02</span>
-                <div>
-                  <h4>BUILD</h4>
-                  <p>Turning ideas into working projects.</p>
-                </div>
-                <i class="fas fa-code"></i>
-              </div>
+        <div class="about-creative reveal">
+          <div class="creative-topline">
+            <span>PROFILE // 2026</span>
+            <span class="creative-spark">✦</span>
+          </div>
 
-              <div class="creative-item">
-                <span class="creative-index">03</span>
-                <div>
-                  <h4>CAPTURE</h4>
-                  <p>Seeing the world through photography.</p>
-                </div>
-                <i class="fas fa-camera"></i>
+          <h3 class="creative-headline">Where logic meets <span>lens.</span></h3>
+          <p class="creative-intro">
+            Blending statistical rigor with clean engineering and visual storytelling.
+          </p>
+
+          <div class="creative-trail">
+            <div class="creative-item">
+              <span class="creative-index">01</span>
+              <div>
+                <h4>ANALYZE</h4>
+                <p>Finding patterns, trends &amp; business insights.</p>
               </div>
+              <i class="fas fa-chart-line"></i>
             </div>
-            <div class="creative-footer">
-              <span>STATISTICS × TECHNOLOGY × CREATIVITY</span>
-              <span class="creative-orbit">GB<span>.</span></span>
+
+            <div class="creative-item">
+              <span class="creative-index">02</span>
+              <div>
+                <h4>BUILD</h4>
+                <p>Turning ideas into working projects.</p>
+              </div>
+              <i class="fas fa-code"></i>
+            </div>
+
+            <div class="creative-item">
+              <span class="creative-index">03</span>
+              <div>
+                <h4>CAPTURE</h4>
+                <p>Seeing the world through photography.</p>
+              </div>
+              <i class="fas fa-camera"></i>
             </div>
           </div>
+
+          <div class="creative-footer">
+            <span>STATISTICS × TECHNOLOGY × CREATIVITY</span>
+            <span class="creative-orbit">GB<span>.</span></span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
- <!-- ═══ SKILLS ═══ -->
+  <!-- ═══ SKILLS ═══ -->
   <section class="section" id="skills">
     <div class="container">
-
       <div class="section-eyebrow">Skills</div>
       <h2 class="section-title">Technical Skills</h2>
 
       <div class="skills-icon-grid reveal">
-
         <div class="skill-icon-card">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="SQL">
           <span>SQL</span>
         </div>
-
         <div class="skill-icon-card">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
           <span>Python</span>
         </div>
-
         <div class="skill-icon-card">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/r/r-original.svg" alt="R">
           <span>R</span>
         </div>
-
-
         <div class="skill-icon-card">
-          <!-- Excel icon using a custom SVG fallback -->
           <img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Microsoft_Office_Excel_%282019%E2%80%93present%29.svg" alt="Excel"
             onerror="this.outerHTML='<i class=\'fas fa-file-excel\' style=\'font-size:2.2rem;color:#1d6f42\'></i>'"/>
           <span>Excel</span>
         </div>
-
-
         <div class="skill-icon-card">
           <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg" alt="Power BI">
           <span>Power BI</span>
         </div>
-
         <div class="skill-icon-card">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL">
           <span>PostgreSQL</span>
         </div>
-
         <div class="skill-icon-card">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git">
           <span>Git</span>
         </div>
-
         <div class="skill-icon-card">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" alt="Pandas">
           <span>Pandas</span>
         </div>
-
         <div class="skill-icon-card">
           <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg" alt="Scikit-learn">
           <span>Scikit-learn</span>
         </div>
-
         <div class="skill-icon-card">
-          <i class="fas fa-chart-line" style="font-size:2.5rem;color:#2563EB;"></i>
+          <i class="fas fa-chart-line" style="font-size:2.2rem;color:#2563EB;"></i>
           <span>Statistics</span>
         </div>
-
         <div class="skill-icon-card">
-          <i class="fas fa-brain" style="font-size:2.5rem;color:#2563EB;"></i>
+          <i class="fas fa-brain" style="font-size:2.2rem;color:#2563EB;"></i>
           <span>Machine Learning</span>
         </div>
-
         <div class="skill-icon-card">
-          <i class="fas fa-chart-bar" style="font-size:2.5rem;color:#2563EB;"></i>
+          <i class="fas fa-chart-bar" style="font-size:2.2rem;color:#2563EB;"></i>
           <span>Data Visualization</span>
         </div>
-
       </div>
-
     </div>
   </section>
 
-   <!-- ═══ PROJECTS ═══ -->
+  <!-- ═══ PROJECTS ═══ -->
   <section class="section section--alt" id="projects">
     <div class="container">
-
       <div class="section-eyebrow">Projects</div>
 
       <div class="projects-header">
         <h2 class="section-title">Featured Projects</h2>
-        <a href="projects.html" class="btn btn--ghost">
-          View All <i class="fas fa-arrow-right fa-xs"></i>
+        <a href="https://github.com/geetbidwai" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+          GitHub Profile <i class="fas fa-arrow-right fa-xs"></i>
         </a>
       </div>
 
       <div class="projects-grid">
 
-        <!-- ERP -->
+        <!-- 01: ERP System -->
         <article class="project-card reveal">
-
-          <div class="project-card__thumb visual-erp">
+          <a href="projects/erp.html" class="project-card__thumb visual-erp" aria-label="Open ERP System project">
             <div class="erp-window">
               <div class="visual-window-top">
                 <span></span><span></span><span></span>
@@ -438,18 +239,14 @@
               </div>
             </div>
             <span class="visual-label">SYSTEMS / OPERATIONS</span>
-          </div>
-
+          </a>
 
           <div class="project-card__body">
             <div class="project-card__header">
-              <div class="project-num"></div>
+              <div class="project-num">01</div>
               <div class="project-links">
-                <a href="https://github.com/geetbidwai/ERP"
-                   target="_blank" rel="noopener noreferrer"
-                   aria-label="View ERP on GitHub">
-                  <i class="fab fa-github"></i>
-                </a>
+                <a href="projects/erp.html" aria-label="Project details"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                <a href="https://github.com/GeetBidwai/ERP" target="_blank" rel="noopener noreferrer" aria-label="View ERP on GitHub"><i class="fab fa-github"></i></a>
               </div>
             </div>
 
@@ -458,8 +255,7 @@
             </h3>
 
             <p class="project-desc">
-              Enterprise resource planning application focused on
-              organizing business workflows through a web-based interface.
+              Enterprise resource planning application focused on organizing business workflows, inventory, and operations through a centralized web interface.
             </p>
 
             <div class="project-tags">
@@ -468,66 +264,128 @@
               <span class="tag">ERP</span>
             </div>
           </div>
-          <h3 class="project-title">Sales Insights Dashboard</h3>
-          <p class="project-desc">Interactive Power BI dashboard for analyzing sales performance across regions and categories.</p>
-          <div class="project-tags">
-            <span class="tag tag--sm">Power BI</span>
-            <span class="tag tag--sm">DAX</span>
-            <span class="tag tag--sm">Data Analysis</span>
-          </div>
         </article>
 
+        <!-- 02: TradeX -->
         <article class="project-card reveal">
-          <div class="project-card__thumb">
-            <img src="images/project2.png" alt="Customer Segmentation"
-              onerror="this.parentElement.classList.add('project-card__thumb--placeholder'); this.outerHTML='<i class=\'fas fa-users\'></i>'"/>
-          </div>
-          <div class="project-card__header">
-            <div class="project-num">02</div>
-            <div class="project-links">
-              <a href="#" aria-label="View project"><i class="fas fa-arrow-up-right-from-square"></i></a>
-              <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="projects/tradex.html" class="project-card__thumb visual-tradex" aria-label="Open TradeX project">
+            <div class="tradex-window">
+              <div class="visual-window-top">
+                <span></span><span></span><span></span>
+                <small>TRADEX · INDIA ↔ CHINA B2B</small>
+              </div>
+              <div class="tradex-body">
+                <div class="tradex-route">
+                  <div class="tradex-hub">
+                    <strong>IN</strong>
+                    <span>Buyers / Importers</span>
+                  </div>
+                  <div class="tradex-flow">
+                    <i class="fas fa-arrow-right-arrow-left"></i>
+                    <small>B2B TRADE</small>
+                  </div>
+                  <div class="tradex-hub">
+                    <strong>CN</strong>
+                    <span>Suppliers / OEMs</span>
+                  </div>
+                </div>
+                <div class="tradex-metrics">
+                  <span>Verified Suppliers</span>
+                  <span>Bulk RFQs</span>
+                  <span>Trade Logistics</span>
+                </div>
+              </div>
+            </div>
+            <span class="visual-label">B2B E-COMMERCE / CROSS-BORDER</span>
+          </a>
+
+          <div class="project-card__body">
+            <div class="project-card__header">
+              <div class="project-num">02</div>
+              <div class="project-links">
+                <a href="projects/tradex.html" aria-label="Project details"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                <a href="https://github.com/GeetBidwai/TradeX" target="_blank" rel="noopener noreferrer" aria-label="View TradeX on GitHub"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+
+            <h3 class="project-title">
+              <a href="projects/tradex.html">TradeX</a>
+            </h3>
+
+            <p class="project-desc">
+              B2B cross-border trade and sourcing platform connecting Indian businesses with Chinese manufacturers and wholesale suppliers through bulk RFQs and order management.
+            </p>
+
+            <div class="project-tags">
+              <span class="tag">B2B Marketplace</span>
+              <span class="tag">Full-Stack</span>
+              <span class="tag">Cross-Border Trade</span>
             </div>
           </div>
         </article>
 
+        <!-- 03: Nykaa Power BI Dashboard -->
         <article class="project-card reveal">
-          <div class="project-card__thumb">
-            <img src="images/project3.png" alt="Retail Database Analysis"
-              onerror="this.parentElement.classList.add('project-card__thumb--placeholder'); this.outerHTML='<i class=\'fas fa-database\'></i>'"/>
-          </div>
-          <div class="project-card__header">
-            <div class="project-num">03</div>
-            <div class="project-links">
-              <a href="#" aria-label="View project"><i class="fas fa-arrow-up-right-from-square"></i></a>
-              <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="projects/nykaa-powerbi.html" class="project-card__thumb visual-powerbi" aria-label="Open Nykaa Power BI Dashboard project">
+            <div class="pbi-window">
+              <div class="visual-window-top">
+                <span></span><span></span><span></span>
+                <small>NYKAA · POWER BI ANALYTICS</small>
+              </div>
+              <div class="pbi-grid">
+                <div class="pbi-kpi-row">
+                  <div class="pbi-kpi"><strong>₹4.8M</strong><span>Revenue</span></div>
+                  <div class="pbi-kpi"><strong>+24%</strong><span>YoY Growth</span></div>
+                  <div class="pbi-kpi"><strong>4.6★</strong><span>Avg Rating</span></div>
+                </div>
+                <div class="pbi-bars">
+                  <div class="pbi-bar-row"><span>Skincare</span><div><i style="width:88%"></i></div></div>
+                  <div class="pbi-bar-row"><span>Makeup</span><div><i style="width:74%"></i></div></div>
+                  <div class="pbi-bar-row"><span>Haircare</span><div><i style="width:56%"></i></div></div>
+                </div>
+              </div>
             </div>
-          </div>
-          <h3 class="project-title">Retail Database Analysis</h3>
-          <p class="project-desc">SQL-based analysis of a retail database to extract meaningful business insights.</p>
-          <div class="project-tags">
-            <span class="tag tag--sm">SQL</span>
-            <span class="tag tag--sm">MySQL</span>
-            <span class="tag tag--sm">Data Analysis</span>
+            <span class="visual-label">BUSINESS INTELLIGENCE / DAX</span>
+          </a>
+
+          <div class="project-card__body">
+            <div class="project-card__header">
+              <div class="project-num">03</div>
+              <div class="project-links">
+                <a href="projects/nykaa-powerbi.html" aria-label="Project details"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                <a href="https://github.com/geetbidwai" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+
+            <h3 class="project-title">
+              <a href="projects/nykaa-powerbi.html">Nykaa Sales &amp; Customer Dashboard</a>
+            </h3>
+
+            <p class="project-desc">
+              Interactive Power BI business intelligence dashboard analyzing Nykaa product categories, brand performance, pricing tiers, and customer ratings.
+            </p>
+
+            <div class="project-tags">
+              <span class="tag">Power BI</span>
+              <span class="tag">DAX</span>
+              <span class="tag">Data Visualization</span>
+            </div>
           </div>
         </article>
 
-        <!-- More Projects -->
+        <!-- 04: More Projects Directory Card -->
         <article class="project-card project-card--cta reveal">
           <div class="cta-card-inner">
             <i class="fas fa-folder-open cta-icon"></i>
-
-            <p>
-              Explore more projects, including TradeVista,
-              Employee Productivity & Burnout Predictor, and more.
-            </p>
-
-            <a href="https://github.com/geetbidwai"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn--ghost">
-              Explore All Projects
-              <i class="fas fa-arrow-right"></i>
+            <p>Explore more builds &amp; case studies:</p>
+            <div class="more-projects-links">
+              <a href="projects/ai-analyst.html" class="tag">AI-Analyst ↗</a>
+              <a href="projects/burnout-predictor.html" class="tag">Burnout Predictor ↗</a>
+              <a href="projects/tradevista.html" class="tag">TradeVista ↗</a>
+              <a href="projects/milkman.html" class="tag">Milkman ↗</a>
+            </div>
+            <a href="https://github.com/geetbidwai" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+              Explore All on GitHub <i class="fas fa-arrow-right fa-xs"></i>
             </a>
           </div>
         </article>
@@ -544,22 +402,16 @@
       <div class="photography-header">
         <div>
           <h2 class="section-title">Moments From My Lens</h2>
-
           <p class="section-sub" style="margin-bottom:0;">
             Beyond data — I capture moments, light, and stories.
           </p>
-
           <p class="photography-handle">
             📷 Follow my photography: @naalaykk__
           </p>
         </div>
 
-        <a href="https://instagram.com/naalaykk__"
-          target="_blank"
-          class="btn btn--ghost"
-          style="flex-shrink:0;">
-          View Instagram
-          <i class="fas fa-arrow-up-right-from-square fa-xs"></i>
+        <a href="https://instagram.com/naalaykk__" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" style="flex-shrink:0;">
+          View Instagram <i class="fas fa-arrow-up-right-from-square fa-xs"></i>
         </a>
       </div>
 
@@ -575,7 +427,7 @@
   <!-- ═══ CONTACT ═══ -->
   <section class="section contact" id="contact">
     <div class="container">
-      <div class="section-eyebrow">05 — Contact</div>
+      <div class="section-eyebrow">Contact</div>
       <h2 class="section-title">Let's Build Something Meaningful</h2>
       <p class="section-sub">Currently open to new opportunities. Let's connect!</p>
       <div class="contact-info-row reveal">
@@ -586,14 +438,14 @@
             <p>geetbidwai0102@gmail.com</p>
           </div>
         </a>
-        <a href="https://linkedin.com/in/geetbidwai" target="_blank" class="contact-info-card">
+        <a href="https://linkedin.com/in/geetbidwai" target="_blank" rel="noopener noreferrer" class="contact-info-card">
           <div class="contact-info-card__icon"><i class="fab fa-linkedin-in"></i></div>
           <div class="contact-info-card__text">
             <span>LinkedIn</span>
             <p>linkedin.com/in/geetbidwai</p>
           </div>
         </a>
-        <a href="https://github.com/geetbidwai" target="_blank" class="contact-info-card">
+        <a href="https://github.com/geetbidwai" target="_blank" rel="noopener noreferrer" class="contact-info-card">
           <div class="contact-info-card__icon"><i class="fab fa-github"></i></div>
           <div class="contact-info-card__text">
             <span>GitHub</span>
@@ -610,8 +462,8 @@
       <span class="footer-logo">GB<span>.</span></span>
       <p class="footer-copy">&copy; 2026 Geet Bidwai. All rights reserved.</p>
       <div class="footer-socials">
-        <a href="https://github.com/geetbidwai" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a href="https://linkedin.com/in/geetbidwai" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/geetbidwai" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/in/geetbidwai" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
       </div>
     </div>
   </footer>
@@ -645,6 +497,7 @@
       });
     }, { threshold: 0.1 });
     reveals.forEach(el => observer.observe(el));
+
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-links a');
     window.addEventListener('scroll', () => {
@@ -658,204 +511,198 @@
     });
   </script>
 
-  <!-- ═══ PREMIUM LAYER SCRIPT (inline) ═══ -->
+  <!-- ═══ PREMIUM LAYER SCRIPT ═══ -->
   <script>
-/* ══════════════════════════════════════════
-   PREMIUM LAYER — load at the end of <body>
-   Works alongside the inline script in index.html
-   ══════════════════════════════════════════ */
-(function () {
-  'use strict';
+  (function () {
+    'use strict';
 
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* ── 1. Split hero name into letters ── */
-  let letterIndex = 0;
-  document.querySelectorAll('.name-first, .name-last').forEach((el) => {
-    const text = el.textContent.trim();
-    el.setAttribute('aria-label', text);
-    el.textContent = '';
-    [...text].forEach((ch) => {
-      const s = document.createElement('span');
-      s.className = 'char';
-      s.setAttribute('aria-hidden', 'true');
-      s.style.setProperty('--i', letterIndex++);
-      s.textContent = ch;
-      el.appendChild(s);
+    /* 1. Split hero name into letters */
+    let letterIndex = 0;
+    document.querySelectorAll('.name-first, .name-last').forEach((el) => {
+      const text = el.textContent.trim();
+      el.setAttribute('aria-label', text);
+      el.textContent = '';
+      [...text].forEach((ch) => {
+        const s = document.createElement('span');
+        s.className = 'char';
+        s.setAttribute('aria-hidden', 'true');
+        s.style.setProperty('--i', letterIndex++);
+        s.textContent = ch;
+        el.appendChild(s);
+      });
     });
-  });
 
-  /* ── 2. Rotating role (typewriter) ── */
-  const roleEl = document.querySelector('.hero-role');
-  if (roleEl) {
-    const words = ['Data Analyst', 'Full-Stack Developer', 'Statistician'];
-    roleEl.innerHTML =
-      '<span class="role-rotate"></span><span class="role-caret" aria-hidden="true"></span>' +
-      '<span class="role-sep">·</span>Photographer';
-    const rot = roleEl.querySelector('.role-rotate');
+    /* 2. Rotating role (typewriter) */
+    const roleEl = document.querySelector('.hero-role');
+    if (roleEl) {
+      const words = ['Data Analyst', 'Full-Stack Developer', 'Statistician'];
+      roleEl.innerHTML =
+        '<span class="role-rotate"></span><span class="role-caret" aria-hidden="true"></span>' +
+        '<span class="role-sep">·</span>Photographer';
+      const rot = roleEl.querySelector('.role-rotate');
 
-    if (reduceMotion) {
-      rot.textContent = words[0];
-      roleEl.querySelector('.role-caret').remove();
-    } else {
-      // Lock width to the longest word so nothing jumps around
-      const lockWidth = () => {
-        let max = 0;
-        words.forEach((w) => { rot.textContent = w; max = Math.max(max, rot.offsetWidth); });
-        rot.textContent = '';
-        rot.style.minWidth = max + 'px';
-      };
-      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => {
-        lockWidth();
-        let w = 0, c = 0, deleting = false;
-        const tick = () => {
-          const word = words[w];
-          c += deleting ? -1 : 1;
-          rot.textContent = word.slice(0, c);
-          let delay = deleting ? 38 : 85;
-          if (!deleting && c === word.length) { deleting = true; delay = 1700; }
-          else if (deleting && c === 0) { deleting = false; w = (w + 1) % words.length; delay = 350; }
-          setTimeout(tick, delay);
+      if (reduceMotion) {
+        rot.textContent = words[0];
+        roleEl.querySelector('.role-caret').remove();
+      } else {
+        const lockWidth = () => {
+          let max = 0;
+          words.forEach((w) => { rot.textContent = w; max = Math.max(max, rot.offsetWidth); });
+          rot.textContent = '';
+          rot.style.minWidth = max + 'px';
         };
-        setTimeout(tick, 1300); // after the hero entrance finishes
+        (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => {
+          lockWidth();
+          let w = 0, c = 0, deleting = false;
+          const tick = () => {
+            const word = words[w];
+            c += deleting ? -1 : 1;
+            rot.textContent = word.slice(0, c);
+            let delay = deleting ? 38 : 85;
+            if (!deleting && c === word.length) { deleting = true; delay = 1700; }
+            else if (deleting && c === 0) { deleting = false; w = (w + 1) % words.length; delay = 350; }
+            setTimeout(tick, delay);
+          };
+          setTimeout(tick, 1300);
+        });
+      }
+    }
+
+    /* 3. Scroll progress bar */
+    const bar = document.createElement('div');
+    bar.className = 'scroll-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.setProperty('--p', max > 0 ? Math.min(window.scrollY / max, 1) : 0);
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+
+    /* 4. Stagger children */
+    document.querySelectorAll('.skills-icon-grid .skill-icon-card, .photo-grid .gallery-img')
+      .forEach((el) => {
+        const siblings = [...el.parentElement.children];
+        el.classList.add('stagger');
+        el.style.setProperty('--i', siblings.indexOf(el));
+      });
+
+    /* 5. Cursor glow */
+    if (canHover && !reduceMotion) {
+      const glow = document.createElement('div');
+      glow.className = 'cursor-glow';
+      glow.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(glow);
+
+      let tx = window.innerWidth / 2, ty = window.innerHeight / 2, x = tx, y = ty;
+      window.addEventListener('mousemove', (e) => {
+        tx = e.clientX; ty = e.clientY;
+        glow.classList.add('on');
+      }, { passive: true });
+      document.addEventListener('mouseleave', () => glow.classList.remove('on'));
+      (function loop() {
+        x += (tx - x) * 0.12;
+        y += (ty - y) * 0.12;
+        glow.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        requestAnimationFrame(loop);
+      })();
+    }
+
+    /* 6. Card spotlight */
+    document.querySelectorAll('.project-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    /* 7. Magnetic buttons + photo parallax */
+    if (canHover && !reduceMotion) {
+      document.querySelectorAll('.btn, .nav-cta, .social-icon').forEach((el) => {
+        const strength = 0.28;
+        el.addEventListener('mousemove', (e) => {
+          const r = el.getBoundingClientRect();
+          const dx = e.clientX - (r.left + r.width / 2);
+          const dy = e.clientY - (r.top + r.height / 2);
+          el.style.translate = `${dx * strength}px ${dy * strength}px`;
+        });
+        el.addEventListener('mouseleave', () => { el.style.translate = ''; });
+      });
+
+      const photo = document.querySelector('.hero-photo-wrap');
+      const hero = document.querySelector('.hero');
+      if (photo && hero) {
+        hero.addEventListener('mousemove', (e) => {
+          const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+          const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+          photo.style.translate = `${nx * -12}px ${ny * -10}px`;
+        });
+        hero.addEventListener('mouseleave', () => { photo.style.translate = ''; });
+      }
+    }
+
+    /* 8. Gallery lightbox */
+    const imgs = [...document.querySelectorAll('.gallery-img')];
+    if (imgs.length) {
+      const lb = document.createElement('div');
+      lb.className = 'lightbox';
+      lb.setAttribute('role', 'dialog');
+      lb.setAttribute('aria-modal', 'true');
+      lb.setAttribute('aria-label', 'Photo viewer');
+      lb.innerHTML =
+        '<button class="lb-close" aria-label="Close"><i class="fas fa-xmark"></i></button>' +
+        '<button class="lb-prev" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>' +
+        '<img alt="">' +
+        '<button class="lb-next" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>';
+      document.body.appendChild(lb);
+
+      const lbImg = lb.querySelector('img');
+      let current = 0, lastFocus = null;
+
+      const show = (i) => {
+        current = (i + imgs.length) % imgs.length;
+        lbImg.src = imgs[current].src;
+        lbImg.alt = imgs[current].alt;
+      };
+      const open = (i) => {
+        lastFocus = document.activeElement;
+        show(i);
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        lb.querySelector('.lb-close').focus();
+      };
+      const close = () => {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+        if (lastFocus) lastFocus.focus();
+      };
+
+      imgs.forEach((img, i) => {
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.addEventListener('click', () => open(i));
+        img.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
+        });
+      });
+      lb.querySelector('.lb-close').addEventListener('click', close);
+      lb.querySelector('.lb-prev').addEventListener('click', (e) => { e.stopPropagation(); show(current - 1); });
+      lb.querySelector('.lb-next').addEventListener('click', (e) => { e.stopPropagation(); show(current + 1); });
+      lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+      document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
       });
     }
-  }
-
-  /* ── 3. Scroll progress bar ── */
-  const bar = document.createElement('div');
-  bar.className = 'scroll-progress';
-  bar.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(bar);
-  const updateProgress = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.setProperty('--p', max > 0 ? Math.min(window.scrollY / max, 1) : 0);
-  };
-  window.addEventListener('scroll', updateProgress, { passive: true });
-  window.addEventListener('resize', updateProgress);
-  updateProgress();
-
-  /* ── 4. Stagger children of revealed groups ── */
-  document.querySelectorAll('.skills-icon-grid .skill-icon-card, .photo-grid .gallery-img')
-    .forEach((el, _i, _all) => {
-      const siblings = [...el.parentElement.children];
-      el.classList.add('stagger');
-      el.style.setProperty('--i', siblings.indexOf(el));
-    });
-
-  /* ── 5. Cursor glow (desktop only) ── */
-  if (canHover && !reduceMotion) {
-    const glow = document.createElement('div');
-    glow.className = 'cursor-glow';
-    glow.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(glow);
-
-    let tx = window.innerWidth / 2, ty = window.innerHeight / 2, x = tx, y = ty;
-    window.addEventListener('mousemove', (e) => {
-      tx = e.clientX; ty = e.clientY;
-      glow.classList.add('on');
-    }, { passive: true });
-    document.addEventListener('mouseleave', () => glow.classList.remove('on'));
-    (function loop() {
-      x += (tx - x) * 0.12;
-      y += (ty - y) * 0.12;
-      glow.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      requestAnimationFrame(loop);
-    })();
-  }
-
-  /* ── 6. Card spotlight ── */
-  document.querySelectorAll('.project-card').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
-
-  /* ── 7. Magnetic buttons + photo parallax ── */
-  if (canHover && !reduceMotion) {
-    document.querySelectorAll('.btn, .nav-cta, .social-icon').forEach((el) => {
-      const strength = 0.28;
-      el.addEventListener('mousemove', (e) => {
-        const r = el.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2);
-        const dy = e.clientY - (r.top + r.height / 2);
-        el.style.translate = `${dx * strength}px ${dy * strength}px`;
-      });
-      el.addEventListener('mouseleave', () => { el.style.translate = ''; });
-    });
-
-    const photo = document.querySelector('.hero-photo-wrap');
-    const hero = document.querySelector('.hero');
-    if (photo && hero) {
-      hero.addEventListener('mousemove', (e) => {
-        const nx = (e.clientX / window.innerWidth - 0.5) * 2;
-        const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-        photo.style.translate = `${nx * -12}px ${ny * -10}px`;
-      });
-      hero.addEventListener('mouseleave', () => { photo.style.translate = ''; });
-    }
-  }
-
-  /* ── 8. Gallery lightbox ── */
-  const imgs = [...document.querySelectorAll('.gallery-img')];
-  if (imgs.length) {
-    const lb = document.createElement('div');
-    lb.className = 'lightbox';
-    lb.setAttribute('role', 'dialog');
-    lb.setAttribute('aria-modal', 'true');
-    lb.setAttribute('aria-label', 'Photo viewer');
-    lb.innerHTML =
-      '<button class="lb-close" aria-label="Close"><i class="fas fa-xmark"></i></button>' +
-      '<button class="lb-prev" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>' +
-      '<img alt="">' +
-      '<button class="lb-next" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>';
-    document.body.appendChild(lb);
-
-    const lbImg = lb.querySelector('img');
-    let current = 0, lastFocus = null;
-
-    const show = (i) => {
-      current = (i + imgs.length) % imgs.length;
-      lbImg.src = imgs[current].src;
-      lbImg.alt = imgs[current].alt;
-    };
-    const open = (i) => {
-      lastFocus = document.activeElement;
-      show(i);
-      lb.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      lb.querySelector('.lb-close').focus();
-    };
-    const close = () => {
-      lb.classList.remove('open');
-      document.body.style.overflow = '';
-      if (lastFocus) lastFocus.focus();
-    };
-
-    imgs.forEach((img, i) => {
-      img.tabIndex = 0;
-      img.setAttribute('role', 'button');
-      img.addEventListener('click', () => open(i));
-      img.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
-      });
-    });
-    lb.querySelector('.lb-close').addEventListener('click', close);
-    lb.querySelector('.lb-prev').addEventListener('click', (e) => { e.stopPropagation(); show(current - 1); });
-    lb.querySelector('.lb-next').addEventListener('click', (e) => { e.stopPropagation(); show(current + 1); });
-    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
-    document.addEventListener('keydown', (e) => {
-      if (!lb.classList.contains('open')) return;
-      if (e.key === 'Escape') close();
-      if (e.key === 'ArrowLeft') show(current - 1);
-      if (e.key === 'ArrowRight') show(current + 1);
-    });
-  }
-})();
-
+  })();
   </script>
 </body>
 </html>

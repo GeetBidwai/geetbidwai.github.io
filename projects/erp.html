@@ -1,40 +1,80 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>ERP System | Geet Bidwai</title>
-
   <link rel="stylesheet" href="../style.css">
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-
-  <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .project-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .project-shot {
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+    .project-shot:last-child {
+      grid-column: 1 / -1;
+    }
+    .project-shot img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: var(--bg-soft);
+      transition: transform 0.3s ease;
+    }
+    .project-shot:last-child img {
+      aspect-ratio: 16 / 8.5;
+    }
+    .project-shot:hover img {
+      transform: scale(1.02);
+    }
+    .project-shot figcaption {
+      padding: 1rem 1.2rem;
+      border-top: 1px solid var(--border);
+    }
+    .project-shot figcaption strong {
+      display: block;
+      font-family: var(--font-display);
+      margin-bottom: 0.25rem;
+    }
+    .project-shot figcaption span {
+      font-size: 0.88rem;
+      color: var(--ink-2);
+    }
+    @media (max-width: 760px) {
+      .project-gallery {
+        grid-template-columns: 1fr;
+      }
+      .project-shot:last-child img {
+        aspect-ratio: 16 / 10;
+      }
+    }
+  </style>
 </head>
 
 <body>
-
   <!-- NAVBAR -->
   <nav class="navbar">
     <div class="nav-inner">
       <a href="../index.html" class="nav-logo">GB<span>.</span></a>
-
       <ul class="nav-links">
         <li><a href="../index.html#about">About</a></li>
         <li><a href="../index.html#skills">Skills</a></li>
         <li><a href="../index.html#projects">Projects</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
       </ul>
-
-      <a href="../assets/resume.pdf"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="nav-cta">
-        Resume <i class="fas fa-arrow-up-right-from-square"></i>
+      <a href="../assets/resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Resume <i class="fas fa-arrow-up-right-from-square fa-xs"></i>
       </a>
     </div>
   </nav>
@@ -42,116 +82,88 @@
   <!-- HERO -->
   <section class="section" style="padding-top: 10rem;">
     <div class="container">
-
-      <div class="section-eyebrow">Project 03</div>
-
+      <div class="section-eyebrow">Project 01 · Systems &amp; Operations</div>
       <h1 class="section-title">ERP System</h1>
-
       <p class="section-sub" style="max-width: 800px;">
-        A web-based Enterprise Resource Planning project designed
-        to organize business information and workflows through a
-        centralized application.
+        A web-based Enterprise Resource Planning application designed to organize business finances, returns, contractor records, and dispatch operations through a centralized interface.
       </p>
 
       <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-        <a href="https://github.com/GeetBidwai/ERP"
+        <a href="https://github.com/GeetBidwai/business-erp-showcase"
            target="_blank"
            rel="noopener noreferrer"
            class="btn btn--primary">
           <i class="fab fa-github"></i> View GitHub Repository
         </a>
-
         <a href="../index.html#projects" class="btn btn--outline">
           <i class="fas fa-arrow-left"></i> Back to Projects
         </a>
       </div>
-
     </div>
   </section>
 
   <!-- OVERVIEW -->
   <section class="section section--alt">
     <div class="container">
-
       <h2 class="section-title">Overview</h2>
-
-      <p>
-        The ERP project explores how a centralized web application
-        can help organize business operations and make information
-        easier to access and manage.
+      <p style="margin-bottom: 1rem;">
+        The ERP project explores how a centralized web application can streamline core business operations and make organizational data easier to access, track, and manage.
       </p>
-
       <p>
-        The application is built with JavaScript. Its implemented
-        functionality, data handling and business workflows can be
-        explored through the project repository.
+        Built with modern web technologies, the showcase repository demonstrates structured workflows across authentication, financial tracking, vendor and contractor management, and real-time dispatch monitoring.
       </p>
-
     </div>
   </section>
 
-  <!-- OBJECTIVES -->
+  <!-- SCREENSHOT GALLERY -->
   <section class="section">
     <div class="container">
+      <div class="section-eyebrow">Interface Preview</div>
+      <h2 class="section-title">System Screenshots</h2>
+      <p class="section-sub">Key modules and operational views inside the ERP application.</p>
 
-      <h2 class="section-title">Project Objectives</h2>
+      <div class="project-gallery">
+        <figure class="project-shot">
+          <img src="../images/erp/01-login-and-finances.png" alt="ERP Login and Finances Module"
+               onerror="this.style.display='none'">
+          <figcaption>
+            <strong>Authentication &amp; Financial Tracking</strong>
+            <span>Secure user access paired with real-time financial overview and transaction records.</span>
+          </figcaption>
+        </figure>
 
-      <ul style="line-height: 2;">
-        <li>Develop a centralized web-based business application.</li>
-        <li>Organize information through a structured interface.</li>
-        <li>Explore the implementation of business workflows.</li>
-        <li>Build and maintain a practical software development project.</li>
-      </ul>
+        <figure class="project-shot">
+          <img src="../images/erp/02-returns-and-contractors.png" alt="ERP Returns and Contractors Management"
+               onerror="this.style.display='none'">
+          <figcaption>
+            <strong>Returns &amp; Contractor Management</strong>
+            <span>Streamlined handling of product returns, vendor records, and contractor workflows.</span>
+          </figcaption>
+        </figure>
 
-    </div>
-  </section>
-
-  <!-- FEATURES -->
-  <section class="section section--alt">
-    <div class="container">
-
-      <h2 class="section-title">Key Features</h2>
-
-      <p>
-        The exact features depend on the current implementation.
-        The repository provides the source code for reviewing the
-        available functionality and application structure.
-      </p>
-
-      <!-- Add verified application features here. -->
-
+        <figure class="project-shot">
+          <img src="../images/erp/03-dashboard-and-dispatch.png" alt="ERP Operations Dashboard and Dispatch"
+               onerror="this.style.display='none'">
+          <figcaption>
+            <strong>Operations Dashboard &amp; Dispatch</strong>
+            <span>Centralized operational monitoring and order dispatch tracking across departments.</span>
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
   <!-- TECHNOLOGY -->
-  <section class="section">
+  <section class="section section--alt">
     <div class="container">
-
       <h2 class="section-title">Technology Stack</h2>
-
       <div class="project-tags">
         <span class="tag">JavaScript</span>
         <span class="tag">HTML</span>
         <span class="tag">CSS</span>
         <span class="tag">Web Development</span>
+        <span class="tag">ERP Architecture</span>
       </div>
-
-    </div>
-  </section>
-
-  <!-- FUTURE IMPROVEMENTS -->
-  <section class="section section--alt">
-    <div class="container">
-
-      <h2 class="section-title">Future Improvements</h2>
-
-      <ul style="line-height: 2;">
-        <li>Improve the application interface and usability.</li>
-        <li>Expand business workflows where needed.</li>
-        <li>Strengthen data validation and error handling.</li>
-        <li>Document the application setup and architecture.</li>
-      </ul>
-
     </div>
   </section>
 
@@ -159,10 +171,8 @@
   <footer class="footer">
     <div class="footer-inner">
       <span class="footer-logo">GB<span>.</span></span>
-      <p class="footer-copy">© 2026 Geet Bidwai</p>
+      <p class="footer-copy">&copy; 2026 Geet Bidwai. All rights reserved.</p>
     </div>
   </footer>
-
 </body>
 </html>
-```
