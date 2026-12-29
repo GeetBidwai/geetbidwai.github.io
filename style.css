@@ -727,9 +727,10 @@ button { font-family: inherit; outline: none; border: none; cursor: pointer; }
   text-align: center;
 }
 .footer-socials {
-  justify-self: end;
   display: flex;
-  gap: 0.75rem;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem; 
 }
 .footer-socials a {
   color: #6B7280;
