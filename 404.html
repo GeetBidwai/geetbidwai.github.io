@@ -1,148 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>404 — Dead End | Geet Bidwai</title>
-  <meta name="description" content="Page not found, so play an 8-bit runner instead. Built by Geet Bidwai.">
-  <meta property="og:title" content="404 — Bold Choice of URL | Geet Bidwai">
-  <meta property="og:description" content="You hit a dead link. Grab a Coffee power-up and beat my high score.">
-  <meta property="og:type" content="website">
+  <meta name="description" content="Page not found, so play an 8-bit runner instead. Built by Geet Bidwai." />
+  <meta property="og:title" content="404 — Bold Choice of URL | Geet Bidwai" />
+  <meta property="og:description" content="You hit a dead link. Grab a Coffee power-up and beat my high score." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
     :root {
-      --bg-base: #f4f7fb;
-      --bg-spot: rgba(37, 99, 235, 0.08);
-      --grid-color: rgba(15, 23, 42, 0.045);
-      --card-bg: rgba(255, 255, 255, 0.82);
-      --card-border: rgba(15, 23, 42, 0.09);
-      --card-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-subtle: #64748b;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-glow: rgba(37, 99, 235, 0.28);
-      --pill-bg: #ffffff;
-      --pill-border: #cbd5e1;
-      --ground-line: #cbd5e1;
+      --stage-bg: var(--white);
+      --stage-border: var(--border);
+      --stage-shadow: var(--shadow-md);
+      --ground-line: var(--border);
+      --grid-dot: rgba(17, 19, 24, 0.045);
     }
 
     body.night-mode {
-      --bg-base: #070b14;
-      --bg-spot: rgba(59, 130, 246, 0.14);
-      --grid-color: rgba(148, 163, 184, 0.055);
-      --card-bg: rgba(15, 23, 42, 0.72);
-      --card-border: rgba(148, 163, 184, 0.14);
-      --card-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-subtle: #64748b;
+      --white: #0b0f19;
+      --bg-soft: #111827;
+      --bg-card: #111827;
+      --ink: #f9fafb;
+      --ink-2: #9ca3af;
+      --ink-3: #6b7280;
       --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --accent-glow: rgba(59, 130, 246, 0.35);
-      --pill-bg: #0f172a;
-      --pill-border: #1e293b;
-      --ground-line: #1e293b;
+      --accent-light: rgba(59, 130, 246, 0.14);
+      --accent-mid: rgba(59, 130, 246, 0.35);
+      --border: #1f2937;
+      --stage-bg: #111827;
+      --stage-border: #1f2937;
+      --stage-shadow: 0 24px 55px -15px rgba(0, 0, 0, 0.75);
+      --ground-line: #374151;
+      --grid-dot: rgba(255, 255, 255, 0.04);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 50% 18%, var(--bg-spot) 0%, transparent 58%),
-        radial-gradient(var(--grid-color) 1px, transparent 1px);
-      background-size: 100% 100%, 22px 22px;
-      color: var(--text-main);
+    body.error-page {
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 18px;
+      padding: 24px 1.25rem;
       text-align: center;
+      background-color: var(--white);
+      background-image:
+        radial-gradient(circle at 50% 0%, var(--accent-light) 0%, transparent 55%),
+        radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px;
       user-select: none;
       -webkit-user-select: none;
-      transition: background-color 0.35s ease, color 0.35s ease;
+      transition: background-color var(--transition), color var(--transition);
     }
 
-    /* Top Status Pill */
-    .status-pill {
+    .error-brand {
+      position: fixed;
+      top: 18px;
+      left: 22px;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      z-index: 10;
+    }
+    .error-brand span { color: var(--accent); }
+
+    .error-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       color: var(--accent);
-      background: var(--pill-bg);
-      border: 1px solid var(--card-border);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      background: var(--accent-light);
+      border: 1px solid var(--accent-mid);
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: 1rem;
     }
-
-    .status-dot {
+    .error-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: #ef4444;
-      box-shadow: 0 0 8px #ef4444;
-      animation: pulse 1.8s infinite;
+      animation: blink 1.8s ease-in-out infinite;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
+    .error-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 6vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
     }
-
-    /* Editorial Headline matching portfolio */
-    h1 {
-      font-size: clamp(2.1rem, 6vw, 3.35rem);
-      font-weight: 850;
-      letter-spacing: -0.035em;
-      line-height: 1.08;
-      margin-bottom: 12px;
-    }
-
-    h1 span {
+    .error-title span {
       color: transparent;
-      -webkit-text-stroke: 1.6px var(--accent);
+      -webkit-text-stroke: 2px var(--accent);
     }
 
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 15px;
-      max-width: 450px;
-      line-height: 1.55;
-      margin-bottom: 26px;
+    .error-sub {
+      color: var(--ink-2);
+      font-size: 0.96rem;
+      max-width: 460px;
+      line-height: 1.65;
+      margin-bottom: 1.75rem;
     }
-
-    .subtitle strong {
-      color: var(--text-main);
+    .error-sub strong {
+      color: var(--ink);
       font-weight: 600;
     }
 
-    /* Glass Arcade Stage */
     .stage-card {
       width: 100%;
       max-width: 620px;
-      background: var(--card-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      box-shadow: var(--card-shadow);
+      background: var(--stage-bg);
+      border: 1px solid var(--stage-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--stage-shadow);
       overflow: hidden;
-      margin-bottom: 24px;
-      transition: background 0.35s ease, border-color 0.35s ease;
+      margin-bottom: 1.75rem;
+      transition: background var(--transition), border-color var(--transition);
     }
 
     .stage-header {
@@ -150,54 +136,53 @@
       align-items: center;
       justify-content: space-between;
       padding: 10px 16px;
-      border-bottom: 1px solid var(--card-border);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
-      color: var(--text-subtle);
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--stage-border);
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
     }
 
-    .window-dots {
+    .stage-dots {
       display: flex;
       align-items: center;
       gap: 6px;
     }
-
-    .window-dots span {
-      width: 9px;
-      height: 9px;
+    .stage-dots span {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--ground-line);
     }
+    .stage-dots span:nth-child(1) { background: #fca5a5; }
+    .stage-dots span:nth-child(2) { background: #fcd34d; }
+    .stage-dots span:nth-child(3) { background: #86efac; }
 
-    .window-dots span:nth-child(1) { background: #f87171; }
-    .window-dots span:nth-child(2) { background: #fbbf24; }
-    .window-dots span:nth-child(3) { background: #34d399; }
-
-    .header-controls {
+    .stage-controls {
       display: flex;
       gap: 6px;
     }
 
     .chip-btn {
-      background: transparent;
-      border: 1px solid var(--card-border);
-      color: var(--text-muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      background: var(--white);
+      border: 1px solid var(--stage-border);
+      color: var(--ink-2);
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition);
     }
-
     .chip-btn:hover {
       border-color: var(--accent);
       color: var(--accent);
     }
 
     .canvas-area {
-      position: relative;
       padding: 14px 16px 8px;
     }
 
@@ -209,7 +194,6 @@
       touch-action: none;
     }
 
-    /* Auto-hiding Control Strip */
     .stage-footer {
       min-height: 44px;
       padding: 8px 16px 12px;
@@ -217,18 +201,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
     .hint-text {
-      font-size: 12px;
-      color: var(--text-subtle);
+      font-size: 0.78rem;
+      color: var(--ink-3);
       display: flex;
       align-items: center;
       gap: 6px;
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
-
     .hint-text.faded {
       opacity: 0;
       visibility: hidden;
@@ -236,130 +218,114 @@
     }
 
     kbd {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: var(--pill-bg);
-      border: 1px solid var(--pill-border);
-      box-shadow: 0 1px 0 var(--pill-border);
-      color: var(--text-main);
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--stage-border);
+      color: var(--ink);
     }
 
-    /* Tactile Duck Trigger */
     .duck-trigger {
       margin-left: auto;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: var(--pill-bg);
-      color: var(--text-main);
-      border: 1px solid var(--pill-border);
-      box-shadow: 0 2px 0 var(--pill-border);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease;
-    }
-
-    .duck-trigger:active, .duck-trigger.pressed {
-      transform: translateY(2px);
-      box-shadow: 0 0 0 var(--pill-border);
-      border-color: var(--accent);
+      background: var(--accent-light);
       color: var(--accent);
+      border: 1px solid var(--accent-mid);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      touch-action: manipulation;
+      transition: all 0.12s ease;
+    }
+    .duck-trigger:active,
+    .duck-trigger.pressed {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: translateY(1px);
     }
 
-    /* Upgraded Action Buttons */
-    .action-dock {
+    .error-actions {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 0.85rem;
       flex-wrap: wrap;
     }
 
-    .btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 11px 20px;
-      border-radius: 11px;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .btn:active {
-      transform: translateY(2px) scale(0.985);
-    }
-
-    .btn-primary {
-      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 6px 20px -4px var(--accent-glow), 0 1px 0 rgba(255, 255, 255, 0.25) inset;
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-      box-shadow: 0 10px 24px -4px var(--accent-glow);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: var(--card-bg);
-      backdrop-filter: blur(8px);
-      color: var(--text-main);
-      border: 1px solid var(--card-border);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    .error-actions .btn--outline {
       display: none;
+      background: var(--stage-bg);
     }
-
-    .btn-secondary.visible {
+    .error-actions .btn--outline.visible {
       display: inline-flex;
-      animation: popIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
+      animation: popIn 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.1);
     }
 
     @keyframes popIn {
       from { opacity: 0; transform: translateY(6px) scale(0.95); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
+
+    @media (max-width: 600px) {
+      body.error-page {
+        justify-content: flex-start;
+        padding-top: 64px;
+        padding-bottom: 24px;
+      }
+      .error-brand {
+        top: 14px;
+        left: 16px;
+        font-size: 1.25rem;
+      }
+      .error-eyebrow {
+        margin-bottom: 0.5rem;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.68rem;
+      }
+      .error-title {
+        font-size: 1.85rem;
+        margin-bottom: 0.45rem;
+      }
+      .error-sub {
+        font-size: 0.85rem;
+        line-height: 1.45;
+        margin-bottom: 1rem;
+      }
+      .stage-card {
+        margin-bottom: 1.15rem;
+      }
+      .canvas-area {
+        padding: 10px 12px 6px;
+      }
+    }
   </style>
 </head>
-<body>
+<body class="error-page">
 
-  <div class="status-pill">
-    <span class="status-dot"></span>
-    <span>404 • ROUTE_NOT_FOUND</span>
-  </div>
+  <a href="./" class="error-brand">GB<span>.</span></a>
 
-  <h1>Bold Choice of <span>URL</span></h1>
-  <p class="subtitle">
+  <p class="error-eyebrow"><span class="error-dot"></span> Error 404 // Route Not Found</p>
+  <h1 class="error-title">Bold Choice of <span>URL</span></h1>
+  <p class="error-sub">
     That route has a 0% chance of existing, even at a 99% confidence interval. Grab <strong>Coffee</strong> for a Caffeine Rush and smash through my unhandled bugs.
   </p>
 
   <div class="stage-card">
     <div class="stage-header">
-      <div class="window-dots">
+      <div class="stage-dots">
         <span></span><span></span><span></span>
-        <span style="background:none; width:auto; margin-left:6px;">runner.exe</span>
+        <small style="margin-left: 6px;">SANDBOX // RUNNER.EXE</small>
       </div>
-      <div class="header-controls">
+      <div class="stage-controls">
         <button id="soundToggle" class="chip-btn" type="button">SFX: ON</button>
         <button id="themeToggle" class="chip-btn" type="button">DARK</button>
       </div>
@@ -375,24 +341,24 @@
         <span>&bull;</span>
         <span><kbd>&darr;</kbd>: Duck</span>
       </div>
-      <button id="duckBtn" class="duck-trigger" type="button">&darr; DUCK</button>
+      <button id="duckBtn" class="duck-trigger" type="button">
+        <i class="fas fa-arrow-down fa-xs"></i> DUCK
+      </button>
     </div>
   </div>
 
-  <div class="action-dock">
-    <a href="./" class="btn btn-primary">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-      <span>Back to Portfolio</span>
+  <div class="error-actions">
+    <a href="./" class="btn btn--primary">
+      <i class="fas fa-arrow-left fa-xs"></i> Back to Portfolio
     </a>
 
-    <button id="shareBtn" class="btn btn-secondary" type="button">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+    <button id="shareBtn" class="btn btn--outline" type="button">
+      <i class="fas fa-share-nodes fa-xs"></i>
       <span id="shareLabel">Share Score</span>
     </button>
 
-    <a href="./#contact" id="contactBtn" class="btn btn-secondary">
-      <span>Let's Connect</span>
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    <a href="./#contact" id="contactBtn" class="btn btn--outline">
+      Let's Connect <i class="fas fa-arrow-right fa-xs"></i>
     </a>
   </div>
 
@@ -407,7 +373,6 @@
     const shareLabel = document.getElementById("shareLabel");
     const contactBtn = document.getElementById("contactBtn");
 
-    // --- 8-Bit Web Audio Synthesizer ---
     let soundEnabled = true;
     let audioCtx = null;
 
@@ -443,10 +408,9 @@
       });
     }
 
-    // --- Game State ---
     let isPlaying = false;
     let isGameOver = false;
-    let isNight = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    let isNight = false;
     let godMode = false;
     let caffeineTimer = 0;
     let milestoneFlash = 0;
@@ -499,7 +463,7 @@
 
     const groundY = 170;
     const player = {
-      x: 48,
+      x: 28,
       y: groundY - 36,
       width: 24,
       height: 36,
@@ -512,6 +476,19 @@
       ducking: false
     };
 
+    function resizeCanvas() {
+      const containerWidth = canvas.parentElement.clientWidth - 24;
+      canvas.width = Math.max(440, Math.min(620, Math.floor(containerWidth * 1.25)));
+      canvas.height = 170;
+      if (!isPlaying) renderIdleScreen();
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+
+    function getBaseSpeed() {
+      return canvas.width < 520 ? 4.3 : 5.4;
+    }
+
     let obstacles = [];
     let powerups = [];
     let particles = [];
@@ -521,7 +498,6 @@
       w: Math.random() * 6 + 2
     }));
 
-    // Subtle parallax skyline silhouettes
     let skyline = Array.from({ length: 10 }, (_, idx) => ({
       x: idx * 75,
       w: 28 + (idx % 3) * 14,
@@ -549,7 +525,7 @@
     function resetGame() {
       score = 0;
       lastMilestone = 0;
-      gameSpeed = 5.4;
+      gameSpeed = getBaseSpeed();
       caffeineTimer = 0;
       milestoneFlash = 0;
       shakeTimer = 0;
@@ -582,7 +558,7 @@
         player.dy = -player.jumpForce;
         player.grounded = false;
         playTone(280, "square", 0.12, 600);
-        spawnParticles(player.x + 10, groundY, "#94a3b8", 5);
+        spawnParticles(player.x + 10, groundY, "#9CA3AF", 5);
       }
     }
 
@@ -712,13 +688,13 @@
     function drawCoffee(cup) {
       cup.bob += 0.12;
       const drawY = cup.y + Math.sin(cup.bob) * 3;
-      ctx.fillStyle = isNight ? "#94a3b8" : "#64748b";
+      ctx.fillStyle = isNight ? "#9ca3af" : "#6b7280";
       ctx.fillRect(cup.x + 4, drawY - 5, 2, 3);
       ctx.fillRect(cup.x + 10, drawY - 7, 2, 4);
       ctx.fillStyle = "#d97706";
       ctx.fillRect(cup.x, drawY, 14, 15);
       ctx.fillRect(cup.x + 14, drawY + 3, 4, 8);
-      ctx.fillStyle = isNight ? "#0f172a" : "#ffffff";
+      ctx.fillStyle = isNight ? "#111827" : "#ffffff";
       ctx.fillRect(cup.x + 14, drawY + 5, 2, 4);
     }
 
@@ -726,7 +702,7 @@
       const isInvincible = godMode || caffeineTimer > 0;
       const primary = isInvincible
         ? (step % 6 < 3 ? "#f59e0b" : "#eab308")
-        : (isNight ? "#60a5fa" : "#2563eb");
+        : (isNight ? "#3b82f6" : "#2563EB");
 
       if (isInvincible) {
         ctx.fillStyle = "rgba(245, 158, 11, 0.22)";
@@ -737,7 +713,7 @@
 
       if (player.ducking && player.grounded) {
         ctx.fillRect(x, y + 4, 28, 10);
-        ctx.fillStyle = isNight ? "#0f172a" : "#ffffff";
+        ctx.fillStyle = isNight ? "#111827" : "#ffffff";
         ctx.fillRect(x + 21, y + 6, 3, 3);
         ctx.fillStyle = primary;
         if (step % 10 < 5) {
@@ -751,7 +727,7 @@
       }
 
       ctx.fillRect(x + 8, y, 16, 12);
-      ctx.fillStyle = isNight ? "#0f172a" : "#ffffff";
+      ctx.fillStyle = isNight ? "#111827" : "#ffffff";
       ctx.fillRect(x + 12, y + 3, 3, 3);
       ctx.fillStyle = primary;
       ctx.fillRect(x + 4, y + 12, 14, 14);
@@ -780,7 +756,7 @@
         return;
       }
 
-      ctx.fillStyle = isNight ? "#cbd5e1" : "#0f172a";
+      ctx.fillStyle = isNight ? "#d1d5db" : "#111318";
       const midX = obs.x + Math.floor(obs.width / 2) - 3;
       ctx.fillRect(midX, obs.y, 6, obs.height);
       ctx.fillRect(obs.x, obs.y + 8, 5, 10);
@@ -806,16 +782,14 @@
       if (milestoneFlash > 0) milestoneFlash--;
       const effectiveSpeed = caffeineTimer > 0 ? gameSpeed * 1.35 : gameSpeed;
 
-      // Subtle slow parallax skyline
-      ctx.fillStyle = isNight ? "rgba(51, 65, 85, 0.22)" : "rgba(203, 213, 225, 0.42)";
+      ctx.fillStyle = isNight ? "rgba(55, 65, 81, 0.25)" : "rgba(229, 231, 235, 0.65)";
       skyline.forEach((b) => {
         b.x -= effectiveSpeed * 0.18;
         if (b.x + b.w < 0) b.x = canvas.width + 20;
         ctx.fillRect(b.x, groundY - b.h, b.w, b.h);
       });
 
-      // Ground pebbles
-      ctx.fillStyle = isNight ? "#334155" : "#cbd5e1";
+      ctx.fillStyle = isNight ? "#374151" : "#D1D5DB";
       groundDots.forEach((dot) => {
         dot.x -= effectiveSpeed;
         if (dot.x + dot.w < 0) dot.x = canvas.width + Math.random() * 40;
@@ -830,12 +804,12 @@
         player.y = groundY - player.height;
         player.dy = 0;
         player.grounded = true;
-        if (wasAirborne) spawnParticles(player.x + 12, groundY, "#94a3b8", 4);
+        if (wasAirborne) spawnParticles(player.x + 12, groundY, "#9CA3AF", 4);
       }
 
       drawRunner(player.x, player.y, player.width, player.height, frame);
 
-      const spawnInterval = Math.max(44, Math.floor(88 - gameSpeed * 2.4));
+      const spawnInterval = Math.max(46, Math.floor(92 - gameSpeed * 2.4));
       if (frame % spawnInterval === 0) {
         spawnObstacle();
       } else if (frame % 370 === 0 && score > 60) {
@@ -869,6 +843,11 @@
         obs.x -= effectiveSpeed;
         drawObstacle(obs, frame);
 
+        if (obs.x > canvas.width - 28) {
+          ctx.fillStyle = obs.type === "bug" ? "#f43f5e" : "#2563EB";
+          ctx.fillRect(canvas.width - 4, obs.y, 4, obs.height);
+        }
+
         const hit =
           player.x + 4 < obs.x + obs.width - 2 &&
           player.x + player.width - 4 > obs.x + 2 &&
@@ -895,7 +874,7 @@
               highScore = finalScore;
               localStorage.setItem("gbDinoHighScore", highScore);
               gameOverLine = "NEW RECORD! Still didn't find the page though.";
-              spawnParticles(canvas.width / 2, 60, "#2563eb", 30);
+              spawnParticles(canvas.width / 2, 60, "#2563EB", 30);
             }
             if (finalScore >= 50) shareBtn.classList.add("visible");
             if (finalScore >= 200) contactBtn.classList.add("visible");
@@ -921,7 +900,7 @@
         ft.y -= 0.7;
         ft.life--;
         ctx.fillStyle = ft.color;
-        ctx.font = "700 12px -apple-system, sans-serif";
+        ctx.font = "700 12px 'DM Sans', sans-serif";
         ctx.fillText(ft.text, ft.x, ft.y);
         if (ft.life <= 0) floatingTexts.splice(i, 1);
       }
@@ -930,7 +909,6 @@
       gameSpeed += 0.0014;
       const currentInt = Math.floor(score);
 
-      // Hide onboarding hint text smoothly once player passes 50 points
       if (currentInt >= 50 && !hintText.classList.contains("faded")) {
         hintText.classList.add("faded");
       }
@@ -948,8 +926,8 @@
         ctx.fillRect(10, 14, (caffeineTimer / 300) * 90, 4);
       }
 
-      ctx.fillStyle = milestoneFlash > 0 ? "#eab308" : (isNight ? "#94a3b8" : "#64748b");
-      ctx.font = "600 13px ui-monospace, SFMono-Regular, Menlo, monospace";
+      ctx.fillStyle = milestoneFlash > 0 ? "#eab308" : (isNight ? "#9ca3af" : "#6b7280");
+      ctx.font = "700 13px 'DM Sans', monospace";
       ctx.textAlign = "right";
       const modeTag = godMode ? "[GOD] " : (caffeineTimer > 0 ? "[CAFFEINE] " : "");
       ctx.fillText(
@@ -960,13 +938,13 @@
       ctx.textAlign = "left";
 
       if (isGameOver) {
-        ctx.fillStyle = isNight ? "#f8fafc" : "#0f172a";
-        ctx.font = "700 15px -apple-system, sans-serif";
+        ctx.fillStyle = isNight ? "#f9fafb" : "#111318";
+        ctx.font = "700 15px 'DM Sans', sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(gameOverLine, canvas.width / 2, 74);
 
-        ctx.fillStyle = isNight ? "#94a3b8" : "#64748b";
-        ctx.font = "500 12px -apple-system, sans-serif";
+        ctx.fillStyle = isNight ? "#9ca3af" : "#4B5563";
+        ctx.font = "500 12px 'Inter', sans-serif";
         ctx.fillText("Tap or press Space to embarrass yourself again", canvas.width / 2, 94);
         ctx.textAlign = "left";
       } else {
@@ -978,16 +956,50 @@
 
     function renderIdleScreen() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = isNight ? "rgba(51, 65, 85, 0.22)" : "rgba(203, 213, 225, 0.42)";
+      ctx.fillStyle = isNight ? "rgba(55, 65, 81, 0.25)" : "rgba(229, 231, 235, 0.65)";
       skyline.forEach((b) => ctx.fillRect(b.x, groundY - b.h, b.w, b.h));
       drawRunner(player.x, player.y, player.width, player.height, 0);
-      ctx.fillStyle = isNight ? "#cbd5e1" : "#334155";
-      ctx.font = "600 15px -apple-system, sans-serif";
+      ctx.fillStyle = isNight ? "#d1d5db" : "#4B5563";
+      ctx.font = "600 15px 'DM Sans', sans-serif";
       ctx.textAlign = "center";
       ctx.fillText("Tap or Press Space (If You Can Handle It)", canvas.width / 2, 80);
       ctx.textAlign = "left";
     }
 
+    (function () {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (!canHover || reduceMotion) return;
+
+      const glow = document.createElement('div');
+      glow.className = 'cursor-glow';
+      document.body.appendChild(glow);
+
+      let tx = window.innerWidth / 2, ty = window.innerHeight / 2, x = tx, y = ty;
+      window.addEventListener('mousemove', (e) => {
+        tx = e.clientX; ty = e.clientY;
+        glow.classList.add('on');
+      }, { passive: true });
+      document.addEventListener('mouseleave', () => glow.classList.remove('on'));
+      (function loop() {
+        x += (tx - x) * 0.12;
+        y += (ty - y) * 0.12;
+        glow.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        requestAnimationFrame(loop);
+      })();
+
+      document.querySelectorAll('.btn').forEach((el) => {
+        el.addEventListener('mousemove', (e) => {
+          const r = el.getBoundingClientRect();
+          const dx = e.clientX - (r.left + r.width / 2);
+          const dy = e.clientY - (r.top + r.height / 2);
+          el.style.translate = `${dx * 0.28}px ${dy * 0.28}px`;
+        });
+        el.addEventListener('mouseleave', () => { el.style.translate = ''; });
+      });
+    })();
+
+    resizeCanvas();
     applyTheme(isNight);
   </script>
 </body>
